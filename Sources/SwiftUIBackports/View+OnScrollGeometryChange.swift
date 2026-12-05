@@ -56,7 +56,7 @@ extension View {
     ///     to your type.
     ///   - action: A closure to run when the transformed data changes. It receives
     ///     the old value that failed the comparison check and the new value.
-    @available(iOS, introduced: 14.0, deprecated: 18.0)
+    @available(iOS, deprecated: 18.0)
     @_disfavoredOverload
     public func onScrollGeometryChange<T>(
         for type: T.Type,

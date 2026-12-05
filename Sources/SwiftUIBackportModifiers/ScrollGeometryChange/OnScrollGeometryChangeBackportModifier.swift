@@ -5,7 +5,7 @@ import SwiftUI
 import SwiftUIIntrospect
 #endif
 
-@available(iOS, introduced: 14.0, deprecated: 18.0)
+@available(iOS, deprecated: 18.0)
 public struct OnScrollGeometryChangeBackportModifier<T: Equatable> : ViewModifier {
     private let type: T.Type
     private let transform: (ScrollGeometry) -> T
@@ -40,7 +40,7 @@ public struct OnScrollGeometryChangeBackportModifier<T: Equatable> : ViewModifie
     }
 }
 
-@available(iOS, introduced: 14.0, deprecated: 18.0)
+@available(iOS, deprecated: 18.0)
 struct ScrollGeometryProxyWrapper<T>: ViewModifier where T: Equatable {
     let transform: (ScrollGeometry) -> T
 
@@ -82,7 +82,7 @@ struct ScrollGeometryProxyWrapper<T>: ViewModifier where T: Equatable {
 
 import Combine
 
-@available(iOS, introduced: 14.0, deprecated: 18.0)
+@available(iOS, deprecated: 18.0)
 @MainActor private final class ObservationManager<T: Equatable> {
 
     private(set) var geometry = ScrollGeometry() {

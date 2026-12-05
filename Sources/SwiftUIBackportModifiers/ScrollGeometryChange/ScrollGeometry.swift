@@ -1,6 +1,6 @@
 import SwiftUI
 
-@available(iOS, introduced: 14.0, deprecated: 18.0)
+@available(iOS, deprecated: 18.0)
 public struct ScrollGeometry: Equatable, Sendable {
     /// The content offset of the scroll view.
     ///

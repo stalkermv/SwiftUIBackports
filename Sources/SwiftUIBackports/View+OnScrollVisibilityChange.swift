@@ -23,6 +23,10 @@ extension View {
     /// When the view appears on-screen, the action will be called if the threshold
     /// has already been reached.
     ///
+    /// - Note: Before iOS 18 and tvOS 18 the fallback ignores `threshold` and
+    ///   reports `true` while any part of the view is visible; on macOS before 15
+    ///   and watchOS before 11 the action is never called.
+    ///
     /// - Parameters:
     ///   - threshold: The amount required to be visible within the viewport of the parent
     ///   view before the `action` is fired. By default when the view has crossed more than 50%
