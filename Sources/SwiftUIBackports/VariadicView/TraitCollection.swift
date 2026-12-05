@@ -1,7 +1,3 @@
-//
-//  Created by Valeriy Malishevskyi on 27.08.2023.
-//
-
 import SwiftUI
 
 public typealias TraitValueKey = _ViewTraitKey
@@ -11,20 +7,20 @@ extension Subview {
         TraitCollectionValues(self)
     }
 }
- 
+
 @MainActor public struct TraitCollectionValues {
-    
+
     static let traitsKey = "traits"
     static let traitsStorageKey = "storage"
     static let tagKey = "tagged"
-    
+
     let element: Subview
-    
+
     var values: [Any] {
         return Mirror(reflecting: element)
             .descendant(Self.traitsKey, Self.traitsStorageKey) as? [Any] ?? []
     }
-    
+
     init(_ element: Subview) {
         self.element = element
     }

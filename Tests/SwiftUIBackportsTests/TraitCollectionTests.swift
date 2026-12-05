@@ -1,8 +1,3 @@
-//
-//  TraitCollectionTests.swift
-//  SwiftUIBackports
-//
-
 import Testing
 @testable import SwiftUIBackports
 import SwiftUI

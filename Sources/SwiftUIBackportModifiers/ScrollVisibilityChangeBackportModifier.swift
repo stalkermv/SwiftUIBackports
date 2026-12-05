@@ -1,16 +1,9 @@
-//
-//  ScrollVisibilityChangeBackportModifier.swift
-//  SwiftUIBackports
-//
-//  Created by Valeriy Malishevskyi on 30.12.2025.
-//
-
 import SwiftUI
 
 public struct ScrollVisibilityChangeBackportModifier: ViewModifier {
     let threshold: CGFloat
     let onChange: (Bool) -> Void
-    
+
     public init(
         threshold: CGFloat = 0.5,
         action: @escaping (Bool) -> Void
@@ -18,7 +11,7 @@ public struct ScrollVisibilityChangeBackportModifier: ViewModifier {
         self.threshold = threshold
         self.onChange = action
     }
-    
+
     public func body(content: Content) -> some View {
         #if os(visionOS)
         // UIScreen is unavailable on visionOS, and the native modifier is available from visionOS 2.
@@ -32,7 +25,7 @@ public struct ScrollVisibilityChangeBackportModifier: ViewModifier {
                 let visibleHeight = min(proxy.frame(in: .global).maxY, bounds.height - proxy.safeAreaInsets.bottom) - max(proxy.frame(in: .global).minY, proxy.safeAreaInsets.top)
                 let visibility = visibleHeight / safeAreaHeight
                 let isVisible = visibility >= 0
-                
+
                 return isVisible
             } action: { new in
                 onChange(new)

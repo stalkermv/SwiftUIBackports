@@ -13,7 +13,7 @@ extension ForEach {
             ForEachSubview(root: { view.content }, content: content)
         }
     }
-    
+
     @MainActor
     public init<V: View, C: View>(
         subviewsOf view: V,
@@ -24,24 +24,24 @@ extension ForEach {
 }
 
 public struct ForEachSubviewCollectionBackport<Content> : RandomAccessCollection where Content : View {
-    
+
     fileprivate let children: _VariadicView.Children
     let content: (Subview) -> Content
-    
+
     public var body: some View {
         SwiftUI.ForEach(children, id: \.id) {
             content($0)
         }
     }
-    
+
     public var startIndex: Int {
         children.startIndex
     }
-    
+
     public var endIndex: Int {
         children.endIndex
     }
-    
+
     public subscript(index: Int) -> Subview {
         children[index]
     }
@@ -56,19 +56,19 @@ public struct ForEachSubviewCollectionBackport<Content> : RandomAccessCollection
 public struct ForEachSubview<Root: View, Content: View>: View {
     let root: () -> Root
     let content: (Subview) -> Content
-    
+
     init(root: @escaping () -> Root, content: @escaping (Subview) -> Content) {
         self.root = root
         self.content = content
     }
-    
+
     public var body: some View {
         _VariadicView.Tree(
             MultiViewRoot(views: makeIterator),
             content: root
         )
     }
-    
+
     private func makeIterator(_ subviews: Subviews) -> some View {
         ForEach(subviews) { subview in
             content(subview)
@@ -86,16 +86,16 @@ fileprivate struct MultiViewRoot<Content: View> : _VariadicView_MultiViewRoot {
 
 public struct ForEachSubviewCollection<Content: View> : RandomAccessCollection, Identifiable {
     public var id: Int { 0 }
-    
+
     let root: IdentifiedViewContainer<Content>
-    
+
     init(_ root: Content) {
         self.root = IdentifiedViewContainer(id: 0, content: root)
     }
-    
+
     public var startIndex: Int { 0 }
     public var endIndex: Int { 1 }
-    
+
     public subscript(position: Int) -> IdentifiedViewContainer<Content> {
         root
     }

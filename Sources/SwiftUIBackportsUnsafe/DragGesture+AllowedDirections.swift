@@ -1,8 +1,3 @@
-//
-//  DragGesture+AllowedDirections.swift
-//  SwiftUIBackportsUnsafe
-//
-
 import SwiftUI
 
 // DragGesture is not available on tvOS.

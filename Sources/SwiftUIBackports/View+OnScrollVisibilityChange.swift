@@ -1,10 +1,3 @@
-//
-//  View+OnScrollVisibilityChange.swift
-//  SwiftUIBackports
-//
-//  Created by Valeriy Malishevskyi on 30.12.2025.
-//
-
 import SwiftUI
 import SwiftUIBackportModifiers
 

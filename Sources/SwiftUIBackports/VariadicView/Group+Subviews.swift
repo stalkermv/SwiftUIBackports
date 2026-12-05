@@ -1,10 +1,3 @@
-//
-//  Group+Subviews.swift
-//  SwiftUIBackports
-//
-//  Created by Valeriy Malishevskyi on 23.08.2024.
-//
-
 import SwiftUI
 
 extension Group {
@@ -23,7 +16,7 @@ public struct GroupElementsOfContent<Base, Result>: View
 where Base : View, Result : View {
     let base: Base
     let transform: (Subviews) -> Result
-    
+
     public var body: some View {
         _VariadicView.Tree(
             MultiViewRoot(views: transform),

@@ -1,10 +1,3 @@
-//
-//  View+OnScrollGeometryChange.swift
-//  SwiftUIBackports
-//
-//  Created by Valeriy Malishevskyi on 01.10.2024.
-//
-
 #if canImport(UIKit) && !os(watchOS)
 import SwiftUI
 import SwiftUIBackportModifiers

@@ -1,10 +1,3 @@
-//
-//  View+TabViewPageClipDisabled.swift
-//  SwiftUIBackports
-//
-//  Created by Valeriy Malishevskyi on 06.08.2024.
-//
-
 import SwiftUI
 import SwiftUIBackportModifiers
 

@@ -1,8 +1,3 @@
-//
-//  DragGestureAllowedDirectionsTests.swift
-//  SwiftUIBackportsUnsafeTests
-//
-
 #if !os(tvOS)
 import SwiftUI
 import Testing

@@ -1,7 +1,3 @@
-//
-//  Created by Valeriy Malishevskyi on 27.08.2023.
-//
-
 import SwiftUI
 
 /// A view that composes multiple child views into a tree structure.
@@ -10,10 +6,10 @@ import SwiftUI
 ///
 /// - Note: This is a more advanced SwiftUI component and is best used when you need fine-grained control over the composition of views.
 public struct ViewTree<Content: View, ViewsContent: View>: View {
-    
+
     let content: () -> Content
     let views: (_VariadicView.Children) -> ViewsContent
-    
+
     /// Initializes a new `ViewTree` with the provided content and child views.
     ///
     /// - Parameters:
@@ -23,7 +19,7 @@ public struct ViewTree<Content: View, ViewsContent: View>: View {
         self.content = { content }
         self.views = views
     }
-    
+
     /// Initializes a new `ViewTree` with the provided content and child views.
     ///
     /// - Parameters:
@@ -33,7 +29,7 @@ public struct ViewTree<Content: View, ViewsContent: View>: View {
         self.content = content
         self.views = views
     }
-    
+
     public var body: some View {
         _VariadicView.Tree(
             MiliViewRoot(views: views),

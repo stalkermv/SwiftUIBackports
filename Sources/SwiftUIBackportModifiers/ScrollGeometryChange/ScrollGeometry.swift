@@ -1,10 +1,3 @@
-//
-//  ScrollGeometry.swift
-//  SwiftUIBackports
-//
-//  Created by Valeriy Malishevskyi on 01.10.2024.
-//
-
 import SwiftUI
 
 @available(iOS, introduced: 14.0, deprecated: 18.0)
@@ -44,10 +37,10 @@ public struct ScrollGeometry: Equatable, Sendable {
     public var visibleRect: CGRect {
         let visibleOriginX = contentOffset.x + contentInsets.leading
         let visibleOriginY = contentOffset.y + contentInsets.top
-        
+
         let visibleWidth = containerSize.width - contentInsets.leading - contentInsets.trailing
         let visibleHeight = containerSize.height - contentInsets.top - contentInsets.bottom
-        
+
         return CGRect(
             origin: CGPoint(x: visibleOriginX, y: visibleOriginY),
             size: CGSize(width: visibleWidth, height: visibleHeight)
@@ -61,7 +54,7 @@ public struct ScrollGeometry: Equatable, Sendable {
     public var bounds: CGRect {
         .init(origin: contentOffset, size: containerSize)
     }
-    
+
     init(
         contentOffset: CGPoint = .zero,
         contentSize: CGSize = .zero,
