@@ -51,7 +51,7 @@ let package = Package(
         .target(name: "SwiftUIBackportsUnsafe"),
         .testTarget(
             name: "SwiftUIBackportsTests",
-            dependencies: ["SwiftUIBackports"]
+            dependencies: ["SwiftUIBackports", "SwiftUIBackportModifiers"]
         ),
         .testTarget(
             name: "SwiftUIBackportsUnsafeTests",

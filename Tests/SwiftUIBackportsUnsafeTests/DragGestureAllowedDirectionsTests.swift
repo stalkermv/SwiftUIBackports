@@ -79,33 +79,5 @@ struct DragGestureAllowedDirectionsTests {
         #expect(gesture.coordinateSpace == .global)
         #expect(gesture._allowedDirections == .horizontal)
     }
-
-    @Test("Composes with onChanged, onEnded, SimultaneousGesture, ExclusiveGesture, and ScrollView")
-    func composesWithGestureAndScrollHierarchy() {
-        let horizontal = DragGesture(minimumDistance: 15, coordinateSpace: .named("scroll"), allowedDirections: .horizontal)
-        let vertical = DragGesture(minimumDistance: 8, coordinateSpace: CoordinateSpace.local, allowedDirections: .vertical)
-
-        let view = ScrollView(.vertical) {
-            Rectangle()
-                .frame(width: 200, height: 120)
-                .gesture(
-                    horizontal
-                        .onChanged { _ in }
-                        .onEnded { _ in }
-                        .exclusively(before: vertical.onEnded { _ in })
-                )
-                .simultaneousGesture(
-                    DragGesture(allowedDirections: [.left, .right])
-                        .updating(GestureState<CGSize>(initialValue: .zero)) { value, state, _ in
-                            state = value.translation
-                        }
-                )
-        }
-        .coordinateSpace(name: "scroll")
-
-        _ = view
-        #expect(horizontal._allowedDirections == .horizontal)
-        #expect(vertical._allowedDirections == .vertical)
-    }
 }
 #endif

@@ -5,27 +5,18 @@ import SwiftUI
 /// These tests read a private SwiftUI trait by reflection. If one of them fails after an OS or
 /// Xcode update, SwiftUI most likely changed the private selection trait: update
 /// `TraitCollectionValues.selectionDisabled`.
+@Suite("Trait values: selectionDisabled")
 @MainActor
 struct SelectionDisabledTraitTests {
     private static let canary = "SwiftUI changed the private selection trait (IsSelectionEnabledTraitKey)"
 
-    private func subviews<Content: View>(@ViewBuilder content: @escaping () -> Content) -> [SwiftUIBackports.Subview] {
-        var captured: [SwiftUIBackports.Subview] = []
-        let tree = ViewTree(content) { children in
-            let _ = { captured = Array(children) }()
-            Color.clear.frame(width: 1, height: 1)
-        }
-        _ = ImageRenderer(content: tree).cgImage
-        return captured
-    }
-
     private func flags<Content: View>(@ViewBuilder content: @escaping () -> Content) -> [Bool] {
-        subviews(content: content).map { $0.traitValues.selectionDisabled }
+        extractSubviews(content: content).map { $0.traitValues.selectionDisabled }
     }
 
     @Test("The native modifier writes the private trait this reader looks for")
     func nativeTraitIsPresent() {
-        let children = subviews { Text("a").selectionDisabled(true) }
+        let children = extractSubviews { Text("a").selectionDisabled(true) }
         #expect(children.count == 1)
         let entries = children.first?.traitValues.values ?? []
         let hasTrait = entries.contains { TraitCollectionValues.selectionEnabled(in: $0) != nil }
@@ -80,7 +71,7 @@ struct SelectionDisabledTraitTests {
     func withTag() {
         #expect(flags { Text("a").tag(1).selectionDisabled(true) } == [true], Comment(rawValue: Self.canary))
         #expect(flags { Text("a").selectionDisabled(true).tag(1) } == [true], Comment(rawValue: Self.canary))
-        let tagged = subviews { Text("a").selectionDisabled(true).tag(1) }
+        let tagged = extractSubviews { Text("a").selectionDisabled(true).tag(1) }
         #expect(tagged.first?.traitValues.tag(for: Int.self) == 1)
     }
 
@@ -106,7 +97,7 @@ struct SelectionDisabledTraitTests {
     func stackDoesNotReachChildren() {
         let result = flags { VStack { Text("a"); Text("b") }.selectionDisabled(true) }
         #expect(result == [true], Comment(rawValue: Self.canary))
-        let inner = subviews { VStack { Text("a"); Text("b") }.selectionDisabled(true) }
+        let inner = extractSubviews { VStack { Text("a"); Text("b") }.selectionDisabled(true) }
         #expect(inner.count == 1)
     }
 
