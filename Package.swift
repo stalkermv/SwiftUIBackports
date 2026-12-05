@@ -18,7 +18,9 @@ let package = Package(
         .trait(name: "useSwiftUIIntrospect")
     ],
     dependencies: [
-        .package(url: "https://github.com/siteline/swiftui-introspect", from: "26.0.0")
+        .package(url: "https://github.com/siteline/swiftui-introspect", from: "26.0.0"),
+        // Documentation generation
+        .package(url: "https://github.com/apple/swift-docc-plugin", from: "1.4.0"),
     ],
     targets: [
         .target(

@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+### Documentation
+
+- DocC catalog with an overview and a getting started guide, published by a documentation workflow.
+- The limits of the `onScrollVisibilityChange` fallback are documented.
+
 ## 2.0.0-beta.1 - 2026-11-23
 
 ### Breaking
