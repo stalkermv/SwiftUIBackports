@@ -5,7 +5,7 @@ name: Test
 
 on:
   push:
-    branches: [ "main", "release/**" ]
+    branches: [ "main", "2.0", "release/**" ]
   pull_request:
 
 jobs:
