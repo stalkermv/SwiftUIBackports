@@ -1,27 +1,13 @@
-//
-//  TraitCollectionTests.swift
-//  SwiftUIBackports
-//
-
 import Testing
 @testable import SwiftUIBackports
 import SwiftUI
 
+@Suite("Trait values: tags")
 @MainActor
 struct TraitCollectionTests {
     enum SampleOption: String, Hashable {
         case first
         case second
-    }
-
-    private func extractSubviews<Content: View>(@ViewBuilder content: @escaping () -> Content) -> [SwiftUIBackports.Subview] {
-        var captured: [SwiftUIBackports.Subview] = []
-        let tree = ViewTree(content) { children in
-            let _ = { captured = Array(children) }()
-            Color.clear.frame(width: 1, height: 1)
-        }
-        _ = ImageRenderer(content: tree).cgImage
-        return captured
     }
 
     @Test("Extracts non-optional and optional tags from tagged view")
